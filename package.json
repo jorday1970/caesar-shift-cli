@@ -1,0 +1,16 @@
+{
+  "name": "caesar-shift-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Caesar shift tool with alphabet detection and JSONL streaming.",
+  "author": "Ethan Reed",
+  "license": "MIT",
+  "bin": {
+    "caesar": "src/cli.ts"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/"
+  }
+}
