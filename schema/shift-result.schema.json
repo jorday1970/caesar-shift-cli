@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shift-result.schema.json",
+  "title": "ShiftResult",
+  "description": "One JSONL record emitted by the caesar CLI.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["input", "output", "alphabet", "shift", "decoded"],
+  "properties": {
+    "input": {
+      "type": "string",
+      "description": "Text as it arrived on the command line or in the stream."
+    },
+    "output": {
+      "type": "string",
+      "description": "Shifted text after alphabet detection and wrapping."
+    },
+    "alphabet": {
+      "enum": ["latin", "greek", "cyrillic"],
+      "description": "Letter range used for the shift."
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Signed shift that was applied before wrapping."
+    },
+    "decoded": {
+      "type": "boolean",
+      "description": "True when the shift was negated for decoding."
+    }
+  }
+}
